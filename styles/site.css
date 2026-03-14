@@ -1,0 +1,576 @@
+﻿/* ===== QLHP_CTH - Site Stylesheet ===== */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary: #1a56db;
+    --primary-hover: #1e429f;
+    --surface: #ffffff;
+    --bg: #f4f6fb;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --danger: #ef4444;
+    --success: #16a34a;
+    --warning: #d97706;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ---- NAV ---- */
+.nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    box-shadow: var(--shadow);
+}
+
+.nav-brand {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 1rem 1.5rem 1rem 0;
+    border-right: 1px solid var(--border);
+    margin-right: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav a {
+    padding: .9rem 1rem;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all .15s;
+    white-space: nowrap;
+}
+
+    .nav a:hover, .nav a.active {
+        color: var(--primary);
+        border-bottom-color: var(--primary);
+    }
+
+/* ---- PAGE ---- */
+.page-wrap {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.page-header {
+    margin-bottom: 1.5rem;
+}
+
+    .page-header h1 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    .page-header p {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 3px;
+    }
+
+/* ---- CARD ---- */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 1rem;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ---- TOOLBAR (search + filter) ---- */
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 1rem;
+}
+
+.toolbar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+    .toolbar-group label {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+/* ---- FORM CONTROLS ---- */
+input[type=text], input[type=number], input[type=date],
+select, textarea,
+.txt-box, .drop-list {
+    padding: 7px 11px;
+    font-size: 13.5px;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    width: 100%;
+}
+
+    input[type=text]:focus, input[type=number]:focus,
+    select:focus, textarea:focus,
+    .txt-box:focus, .drop-list:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(26,86,219,.12);
+    }
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    font-size: 13.5px;
+    font-family: inherit;
+    font-weight: 500;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all .15s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+    .btn-primary:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+    }
+
+.btn-secondary {
+    background: #fff;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+    .btn-secondary:hover {
+        background: var(--bg);
+    }
+
+.btn-danger {
+    background: #fff;
+    color: var(--danger);
+    border-color: #fecaca;
+}
+
+    .btn-danger:hover {
+        background: #fef2f2;
+    }
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* ---- GRIDVIEW ---- */
+.grid-wrap {
+    overflow-x: auto;
+}
+
+.grid-table, table.gridview {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+    .grid-table th, table.gridview th {
+        background: var(--bg);
+        padding: 9px 12px;
+        text-align: left;
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+    }
+
+    .grid-table td, table.gridview td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        vertical-align: middle;
+    }
+
+    .grid-table tr:last-child td, table.gridview tr:last-child td {
+        border-bottom: none;
+    }
+
+    .grid-table tr:hover td, table.gridview tr:hover td {
+        background: #f8faff;
+    }
+    /* ASP.NET GridView alternating row */
+    table.gridview tr.alt td {
+        background: #fafbfd;
+    }
+
+/* ---- BADGES ---- */
+.badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-blue {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-amber {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-gray {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* ---- FORM LAYOUT (tạo CT) ---- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+    .form-grid.three {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .form-grid.full {
+        grid-template-columns: 1fr;
+    }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .form-group label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
+    .form-group .required {
+        color: var(--danger);
+    }
+
+/* ---- HP PICKER (dual listbox) ---- */
+.picker-wrap {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.picker-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.picker-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.picker-col select[multiple] {
+    height: 220px;
+    padding: 4px;
+    font-size: 13px;
+}
+
+    .picker-col select[multiple] option {
+        padding: 5px 8px;
+        border-radius: 4px;
+    }
+
+        .picker-col select[multiple] option:checked {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+.picker-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 24px;
+}
+
+/* ---- CHI TIET TABLE (inline editable) ---- */
+.ct-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+    .ct-detail-table th {
+        padding: 7px 10px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    .ct-detail-table td {
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+    }
+
+    .ct-detail-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .ct-detail-table input[type=number] {
+        width: 60px;
+        padding: 4px 7px;
+        font-size: 13px;
+    }
+
+    .ct-detail-table select {
+        width: 110px;
+        padding: 4px 7px;
+        font-size: 13px;
+    }
+
+/* ---- PROGRAM CARDS ---- */
+.prog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap: 14px;
+}
+
+.prog-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    transition: box-shadow .15s, border-color .15s;
+    text-decoration: none;
+    display: block;
+}
+
+    .prog-card:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    .prog-card .prog-id {
+        font-size: 10.5px;
+        font-family: monospace;
+        color: var(--text-muted);
+    }
+
+    .prog-card h3 {
+        font-size: 13.5px;
+        font-weight: 600;
+        margin: 5px 0 4px;
+        line-height: 1.4;
+        color: var(--text);
+    }
+
+    .prog-card p {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+/* ---- STAT ROW ---- */
+.stat-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+    .stat-row b {
+        color: var(--text);
+    }
+
+/* ---- MODAL ---- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.4);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+    .modal-overlay.show {
+        display: flex;
+    }
+
+.modal-box {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 1.75rem;
+    width: 94%;
+    max-width: 680px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+    .modal-header h2 {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--text-muted);
+    line-height: 1;
+}
+
+/* ---- PAGER ---- */
+.pager td {
+    text-align: center;
+    padding: .75rem;
+}
+
+    .pager td a, .pager td span {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        text-decoration: none;
+        color: var(--primary);
+        border: 1px solid var(--border);
+        margin: 0 2px;
+    }
+
+    .pager td span {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+    }
+
+/* ---- VALIDATOR ---- */
+.validator {
+    color: var(--danger);
+    font-size: 11.5px;
+    display: block;
+    margin-top: 3px;
+}
+
+/* ---- EMPTY STATE ---- */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 640px) {
+    .form-grid, .form-grid.three {
+        grid-template-columns: 1fr;
+    }
+
+    .picker-wrap {
+        flex-direction: column;
+    }
+
+    .picker-actions {
+        flex-direction: row;
+        padding-top: 0;
+    }
+
+    .nav {
+        padding: 0 1rem;
+        gap: 0;
+        overflow-x: auto;
+    }
+}
