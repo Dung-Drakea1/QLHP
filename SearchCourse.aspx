@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SearchCourse.aspx.cs" Inherits="QLHP.SearchCourse" %>
+﻿<%@ Page Title="Tra cứu chương trình" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="SearchCourse.aspx.cs" Inherits="QLHP.SearchCourse" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h2>
@@ -9,11 +9,14 @@
     <%-- PHẦN TÌM KIẾM --%>
     <asp:Label ID="lb1" runat="server" Text="Tìm kiếm học phần: "></asp:Label>
     <asp:TextBox ID="txtSearch" runat="server" Width="300px"></asp:TextBox>
-    
+    <br />
+
+
     <asp:Label ID="lb2" runat="server" Text=" Khoa/Viện: "></asp:Label>
     <asp:DropDownList ID="ddlKhoa" runat="server">
         <asp:ListItem Value="">— Tất cả —</asp:ListItem>
     </asp:DropDownList>
+    <br />
 
     <asp:Label ID="lb3" runat="server" Text=" Trình độ: "></asp:Label>
     <asp:DropDownList ID="ddlTrinhDo" runat="server">
@@ -21,10 +24,11 @@
         <asp:ListItem Value="Đại học">Đại học</asp:ListItem>
         <asp:ListItem Value="Cao học">Cao học</asp:ListItem>
     </asp:DropDownList>
+    <br />
 
     <asp:Button ID="btnSearch" runat="server" Text="Tìm kiếm" OnClick="btnSearch_Click" />
     <asp:Button ID="btnReset" runat="server" Text="Đặt lại" OnClick="btnReset_Click" />
-    <br /><br />
+     <br /><br />
 
     <%-- NÚT THÊM MỚI --%>
     <asp:Button ID="btnAddNew" runat="server" Text="Thêm học phần mới" OnClick="btnAddNew_Click" />

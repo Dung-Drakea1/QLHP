@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ProgramList.aspx.cs" Inherits="QLHP.ProgramList" %>
+﻿<%@ Page Title="Quản lý chương trình đào tạo" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ProgramList.aspx.cs" Inherits="QLHP.ProgramList" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h2>
@@ -20,7 +20,7 @@
     <a href="CreateProgram.aspx" style="margin-left:10px;">[+ Tạo mới chương trình]</a>
     <br /><br />
 
-    <%-- DANH SÁCH CHƯƠNG TRÌNH (DÙNG REPEATER ĐỂ TẠO THẺ ĐƠN GIẢN) --%>
+    <%-- DANH SÁCH CHƯƠNG TRÌNH --%>
     <asp:Repeater ID="rptPrograms" runat="server">
         <ItemTemplate>
             <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; width: 400px; display: inline-block; vertical-align: top; margin-right: 10px;">
@@ -40,7 +40,7 @@
     <asp:Label ID="lblEmpty" runat="server" Text="Không tìm thấy chương trình nào." Visible="false"></asp:Label>
     <br />
 
-    <%-- PANEL CHI TIẾT (MODAL) --%>
+    <%-- MODAL CHI TIẾT --%>
     <asp:Panel ID="pnlModal" runat="server" style="display:none; position:fixed; top:10%; left:15%; width:70%; background:#fff; border:2px solid #000; padding:20px; z-index:999;">
         <h3 style="margin-top:0;">
             <asp:Label ID="lblModalTitle" runat="server" Text="Chi tiết chương trình"></asp:Label>
@@ -52,7 +52,13 @@
             <Columns>
                 <asp:BoundField DataField="HocKy" HeaderText="Kỳ" />
                 <asp:BoundField DataField="IDHocPhan" HeaderText="Mã HP" />
-                <asp:BoundField DataField="TenHocPhan" HeaderText="Tên môn học" />
+                <asp:HyperLinkField 
+    DataTextField="TenHocPhan" 
+    HeaderText="Tên môn học" 
+    DataNavigateUrlFields="IDHocPhan" 
+    DataNavigateUrlFormatString="DescriptionCourses.aspx?ID={0}" 
+    ItemStyle-ForeColor="Blue" 
+    ItemStyle-Font-Bold="true" />
                 <asp:BoundField DataField="SoTinChi" HeaderText="STC" />
                 <asp:BoundField DataField="LoaiHocPhan" HeaderText="Loại" />
             </Columns>
@@ -68,7 +74,7 @@
     <%-- BACKGROUND MỜ KHI HIỆN MODAL --%>
     <div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:998;"></div>
 
-    <%-- SERVER CONTROLS ĐỂ GỌI CODE-BEHIND --%>
+
     <asp:HiddenField ID="hfCurrentCT" runat="server" />
     <asp:Button ID="btnLoadDetail" runat="server" OnClick="btnLoadDetail_Click" style="display:none" />
 

@@ -120,6 +120,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="CreateProgram.aspx" />
     <Content Include="Default.aspx" />
+    <Content Include="DescriptionCourses.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="ProgramList.aspx" />
@@ -216,6 +217,13 @@
     </Compile>
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DescriptionCourses.aspx.cs">
+      <DependentUpon>DescriptionCourses.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DescriptionCourses.aspx.designer.cs">
+      <DependentUpon>DescriptionCourses.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

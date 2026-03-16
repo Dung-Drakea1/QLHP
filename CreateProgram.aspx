@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CreateProgram.aspx.cs" Inherits="QLHP.CreateProgram" %>
+﻿<%@ Page Title="Tạo mới chương trình" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="CreateProgram.aspx.cs" Inherits="QLHP.CreateProgram" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h2>
